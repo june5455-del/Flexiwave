@@ -1,0 +1,38 @@
+# FlexiWave Portfolio — Project Guide (for Claude Code)
+
+## What this is
+최용민(Yongmin Choi) — 20년차 프리랜서 제품/산업 디자이너의 개인 포트폴리오 웹사이트.
+성격: 작업물 중심의 "디지털 아카이브". 화이트 배경·니어 블랙, 건축 스튜디오/Apple 수준의 절제.
+메뉴: **Main · Works · Awards** (Contact는 푸터).
+
+## ☁️ Workspace & continuity — 새 기기/세션 시작 시 먼저 읽기
+- **정식 작업공간 = 이 Git 저장소.** GitHub: https://github.com/june5455-del/Flexiwave (public).
+- 위치: Google Drive 안 `…\Claude_Works_G_drive\Flexiwave` (이 PC: `G:\내 드라이브\Work\Claude_Works_G_drive\Flexiwave`).
+  Drive로도 동기화되지만 **정식 히스토리는 GitHub** — 세션은 `git pull`로 시작, 작업 후 `git push`. Drive에서 `.git`이 꼬이면 GitHub에서 재클론.
+- **한 번에 한 기기만** 작업(Drive 충돌 방지). 태블릿은 claude.ai/code(웹) + 이 저장소.
+- ⚠️ Claude의 대화기록·자동 메모리는 저장소에 동기화되지 않음(`~/.claude`, 기기별·절대경로 기준). → **이 `CLAUDE.md` + `PROGRESS.md`가 연속성의 기준 문서.**
+- 📌 **작업 관례(사용자 요청): 당일 작업 종료 시 `CLAUDE.md`/`PROGRESS.md`를 최신화하고 commit + push** — 다른 PC가 그대로 이어가도록.
+- deprecated(편집 금지): `…\Claude_Works_G_drive\new_project`(옛 목업·원본 덱 보관), `C:\Users\Admin\Documents\Claude_works\new_project`.
+
+## ☁️ Infra
+- **GitHub:** june5455-del/Flexiwave (public). 푸시 인증 = gh CLI(`gh auth login`).
+- **Firebase:** 프로젝트 `flexiwave-19b05` (개인 계정 소유). Hosting + 이후 Firestore/Storage/Auth/Functions.
+  ⚠️ 이 PC의 firebase CLI는 **회사 계정(atecmarketing11)** 으로 로그인됨 → 배포 전 개인 계정으로 `firebase login:add` / `firebase use --add` 필요.
+
+## Current scope (사용자와 확정)
+- **지금: 디자인/목업 단계** — 정적 프론트(바닐라 HTML/CSS/JS), 백엔드 없음. `js/data.js`가 목업 데이터.
+- **다음: 백엔드/CMS** — Firebase(Firestore/Storage/Auth/Functions/Hosting) + 관리자(블록 에디터·미디어 라이브러리·태그·초안/공개/비공개/대표고정/드래그). 프론트는 `data.js` 소스만 Firestore로 교체.
+
+## Stack & conventions
+- 바닐라 HTML/CSS/JS, 무빌드. 폰트 Inter(한글 섞이면 Pretendard).
+- 백엔드 단계는 기존 영업 포털 관례(바닐라 + `_*.cjs` 관리 스크립트, custom-claim 관리자 인증) 미러링.
+
+## Where things are (저장소 루트)
+- 사이트: `index.html`(Main) · `works.html` · `awards.html` · `css/` · `js/`(data·main·works·home) · `assets/img/`(24장)
+- 설정: `firebase.json` · `.firebaserc`(flexiwave-19b05) · `.gitignore`
+- 로컬 프리뷰: `node server.cjs` → http://localhost:5510
+- 진행상황/다음 단계: **`PROGRESS.md`**
+- (원본 23장 덱은 저장소 미포함 — Drive `…/new_project/FlexiWave_Portfolio_2024/`에 보관)
+
+## How to continue
+`PROGRESS.md`를 읽고 최신 상태·다음 작업을 이어갈 것.

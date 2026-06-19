@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# secrets / service accounts (NEVER commit)
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+.env
+.env.*
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.tmp

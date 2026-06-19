@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlexiWave — Awards</title>
+<meta name="description" content="FlexiWave — award-winning work: Red Dot, Good Design Korea, IDEA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav__inner container--wide">
+    <a class="nav__brand" href="index.html"><b>Flexi</b>Wave</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html" class="nav__link">Main</a>
+      <a href="works.html" class="nav__link">Works</a>
+      <a href="awards.html" class="nav__link is-active">Awards</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <section class="container--wide" aria-label="Awarded work">
+    <div class="works__head">
+      <span class="meta">Awards — Red Dot · Good Design Korea · IDEA</span>
+      <div class="works__count meta" id="count"></div>
+    </div>
+    <div class="grid is-awards" id="grid" data-collection="awards"></div>
+  </section>
+
+  <footer class="footer container--wide">
+    <span class="meta">FlexiWave — Yongmin Choi · Industrial Design</span>
+    <div class="footer__r">
+      <a class="link meta" href="mailto:ld_lab@naver.com">ld_lab@naver.com</a>
+      <span class="meta meta--faint">© <span data-year></span></span>
+    </div>
+  </footer>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/works.js"></script>
+</body>
+</html>
