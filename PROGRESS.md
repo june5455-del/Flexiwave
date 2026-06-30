@@ -1,6 +1,6 @@
 # PROGRESS — FlexiWave Portfolio
 
-_Updated: 2026-06-19_
+_Updated: 2026-06-30_
 
 ## Phase: 디자인/목업 (정적 프론트, 백엔드 없음)
 
@@ -28,12 +28,36 @@ _Updated: 2026-06-19_
 - 경로 주의: 사이트가 **루트로 이동** → 이후 경로는 `site/` 접두어 없이 루트 기준.
 - ⚠️ 미완(사용자 직접): ① GitHub 푸시 인증(gh 설치 + `gh auth login`) → 첫 push  ② Firebase 개인계정 로그인(현재 CLI=회사계정이라 flexiwave-19b05 권한 없음) + 서비스 활성화 + 웹 config 전달.
 
+### Done (cont. 4) — 프리뷰/연속성 (2026-06-26)
+- **런처 `open.html` 추가**: Main/Works/Awards 상대경로 링크. 어느 PC에서나 더블클릭으로 열림(서버 불필요).
+- ✅ **이 PC Node.js 설치 완료** — 포터블 v24.18.0 LTS를 `%LOCALAPPDATA%\nodejs-portable`(관리자 권한 없이)에 설치+User PATH 등록. `node server.cjs` → http://localhost:5510 정상(200). (`node` 미인식 시 터미널 재시작.) `file://`(open.html)도 여전히 가능.
+- **`logs/` 폴더 신설** — 세션별 `logs/YYYY-MM-DD.md`로 다른 PC가 이어받도록 기록. (Drive 동기화 기반 연속성.)
+
+### Done (cont. 5) — 상세 페이지 (2026-06-26)
+- **`project.html` + `js/project.js` 완성** — 카드/블록 클릭 404 해결. `?id=`로 `window.PROJECTS`에서 찾아 렌더: 뒤로(→Works) · 카테고리 · 큰 제목/서브 · Info facts(Client/Role/Scope/Year/Award/Tags, 있는 필드만) · 풀폭 Hero · intro 텍스트 · gallery 콘텐츠 블록(hero 제외) · Prev/Next(전체 18개 순환). 잘못된 id는 "Not found" + Works 복귀.
+- CSS는 기존 `app.css`의 `.detail*`/`.fact`/`.blocks`/`.pnav` 재사용(추가 CSS 불필요).
+- 검증(preview localhost:5510): 18/18 id 해석·이미지 누락 0·prev/next 순환·award 행 표시(K6=Red Dot 2019)·404 대체화면, 콘솔 무오류.
+
+### Done (cont. 6) — 2차 검토 반영 · Contact · 관리자 CMS · 공개 준비 (2026-06-30)
+- **Works 카드 비율 2종 표준화** — 기존 16:9·1:1 등 4종 → 가로 `4/3`(13개) / 세로 `3/4`(5개)로 통일(`js/data.js`만 수정, masonry 그대로). Awards 그리드는 4열로 축소(데스크탑).
+- **Awards 페이지 리디자인** — 선반/액자 컨셉 검토했으나 표현 한계로 폐기 → **간결한 1px 프레임 + 하단 풀폭 링크 버튼**. 프레임=수상내역(증서) 이미지(`awardImg`), 버튼=제품 썸네일(`awardThumb`)+제품명+"View product"(둘 다 제품 상세로). 미설정 시 `img`로 fallback. `js/awards.js`(전용), `.award-*` CSS.
+- **관리자 목업 CMS 신설(`admin/`)** — ① 진입 = 모든 페이지 **우하단 톱니**(`main.js` 자동 주입) → `admin/login.html`(목업 로그인, 아무 값). ② `admin/index.html` = **Content 뷰**: 사이드바 탭 **Main/Works/Awards 분리** + **드래그앤드롭 순서 변경**(탭별 독립 순서, 순번 표시, 핸들 강조) + 편집폼(이미지·비율·기본정보·크레딧·인트로 + Placement 체크박스로 Main/Awards 소속 토글 + 수상항목엔 awardImg/awardThumb 2슬롯). ③ `admin/analytics.html` = **Visitors 뷰**: 접속자 로그 목업(KPI·일별막대·기기도넛·인기페이지·유입·최근방문, 7/30/90일). 쿠키리스·익명 집계 안내. 상단 Content/Visitors 탭 전환.
+- **Contact 페이지 신설(`contact.html` + `js/contact.js`)** — 좌(소개+정보) / 우(폼) 2열. **Web3Forms** 서버리스 폼(Name/Email/Message), access key 반영·**실발송 테스트 성공**(200). 정보 = Location(Seoul, Korea) + Instagram(@flexiwave_portfolio). honeypot 스팸가드. 미설정 시 가드.
+- **메뉴/푸터 개편(전 페이지)** — **Contact를 상단 메뉴 우측 끝**으로(메뉴=Main·Works·Awards·Contact). **푸터에서 이름·이메일 삭제** → 좌 `FlexiWave` + 우 `©`만. **실이메일(ld_lab@naver.com) 사이트 전체 비노출** → 폼으로만 수신(스팸봇 회피).
+
+### 공개 배포 결정 (체크리스트로 한 번에 작업 예정 — 지금 구현 X)
+- **방문자 분석 = 쿠키리스 확정**(사용자: 쿠키 동의 배너 없는 쪽). → **Cloudflare Web Analytics** 1순위(무료·코드 한 줄). GA4(쿠키+동의배너) 대신. 푸터에 개인정보 처리방침 링크 1개 + "익명 통계 수집" 한 줄이면 충분(클릭 동의 배너 면제).
+- **커스텀 이메일** — 완전 무료 불가, **도메인 비용(연 ~1.5만원, .com)만** 내면 메일 0원. **받기 우선**: 도메인 구입 → **Cloudflare Email Routing(무료 포워딩)** → 네이버 수신. 보내기(브랜드 주소)는 추후(Zoho 무료 등). web.app 서브도메인은 메일 불가. Web3Forms는 표시용 위장 이메일 미제공.
+- **비용 요약** — 도메인 외 전부 무료(이메일·분석·Firebase Hosting Spark·SSL). 초기 ~1.5만 + 매년 갱신 ~1.5만.
+- ⚠️ **공개 전 사용자 작업**: 도메인명 결정·구입 → Cloudflare(분석+메일라우팅) 세팅 → 처리방침 페이지/푸터 링크 → Contact 이메일을 `contact@도메인`으로 교체. (analytics 페이지는 실데이터 연동만 남음)
+
 ### Next
 1. (사용자) gh 설치+로그인 → 첫 커밋 push / firebase 개인계정 전환·서비스 활성화·웹 config 전달.
-2. **2차 디자인 검토 피드백 반영**(현재 대기).
-3. `project.html` + `js/project.js` — 상세(Hero → Info → blocks → result, 이전/다음). 카드/블록 클릭 404 해결.
-4. (선택) `contact.html` — 연락처 + 폼.
-5. 백엔드: Firestore 데이터 모델 + `data.js`→Firestore 교체 + 관리자 CMS.
+2. (사용자) **공개 배포 체크리스트**(위 "공개 배포 결정") 한 번에 진행 — 도메인·Cloudflare 분석/메일·처리방침.
+3. **추가 디자인 검토 피드백 반영**(상시 대기).
+4. (선택) 상세 페이지 보강: 대부분 작업물의 `gallery`가 hero 1장뿐 → 콘텐츠 블록용 추가 이미지/Process·Result 텍스트 확보(디자이너 제공). 2장/3장 그리드(`block--two/three`)도 준비돼 있음.
+5. (선택) Awards 수상내역(증서) 이미지·제품 썸네일 실제 에셋 확보 → `data.js`의 award 항목에 `awardImg`/`awardThumb` 연결(현재 제품 이미지로 fallback 중).
+6. 백엔드: Firestore 데이터 모델 + `data.js`→Firestore 교체. **관리자 CMS는 `admin/` 목업 완성** → Firebase Auth(custom-claim) + Firestore 쓰기로 실제화. 접속자 로그는 Cloudflare 분석 API 연동.
 
 ### Design rules (브리프 기준)
 - 화이트 배경 / 니어 블랙. 색은 작업물이 담당, UI 포인트색 최소.

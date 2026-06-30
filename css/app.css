@@ -3,6 +3,15 @@
    Components: nav · works grid/cards · project detail · contact · footer
    ========================================================================= */
 
+/* ---- admin gear button (fixed bottom-right) --------------------------- */
+.admin-gear{
+  position:fixed;bottom:22px;right:22px;z-index:200;
+  width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+  color:var(--faint);border-radius:50%;
+  transition:color var(--t) var(--ease),background var(--t) var(--ease);
+}
+.admin-gear:hover{color:var(--muted);background:var(--surface)}
+
 /* ---- top nav ---------------------------------------------------------- */
 .nav{
   position:fixed;inset:0 0 auto;z-index:100;height:var(--nav-h);
@@ -191,5 +200,92 @@
 .feature{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .feature.is-in{opacity:1;transform:none}
 
-/* Awards page — show the award badge at rest */
-.grid.is-awards .card__badge{opacity:1;transform:none}
+/* =========================================================================
+   AWARDS — Clean Frame Gallery
+   ========================================================================= */
+.awards-hero{
+  padding-bottom:clamp(32px,4.5vw,60px);
+  border-bottom:1px solid var(--line);
+  margin-bottom:clamp(48px,7vw,96px);
+}
+.awards-hero__title{
+  font-size:clamp(2.8rem,6vw,5rem);font-weight:600;letter-spacing:-.04em;line-height:1;
+}
+.awards-hero__sub{
+  margin-top:14px;font-size:clamp(.95rem,1.3vw,1.1rem);color:var(--muted);max-width:44ch;
+}
+
+.award-gallery{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  column-gap:clamp(12px,1.8vw,24px);
+  row-gap:clamp(32px,4.5vw,56px);
+}
+@media (max-width:1000px){ .award-gallery{grid-template-columns:repeat(3,1fr)} }
+@media (max-width:680px){ .award-gallery{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:400px){ .award-gallery{grid-template-columns:1fr} }
+
+/* card wrapper */
+.award-card{
+  display:flex;flex-direction:column;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+}
+.award-card.is-in{opacity:1;transform:none}
+
+/* image frame */
+.award-frame{
+  display:block;position:relative;width:100%;
+  aspect-ratio:3 / 4;
+  border:1px solid var(--line);
+  overflow:hidden;
+  background:var(--surface);
+  text-decoration:none;
+}
+.award-frame img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .45s var(--ease);
+}
+.award-frame:hover img{transform:scale(1.04)}
+
+/* award badge — top left corner of image */
+.award-badge{
+  position:absolute;top:14px;left:14px;z-index:2;
+  display:flex;flex-direction:column;gap:2px;
+}
+.award-badge__name{
+  display:inline-block;
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--text);background:rgba(255,255,255,.92);
+  padding:4px 9px;
+}
+.award-badge__year{
+  display:inline-block;align-self:flex-start;
+  font-size:9.5px;font-weight:400;letter-spacing:.04em;
+  color:var(--muted);background:rgba(255,255,255,.88);
+  padding:3px 9px;
+}
+
+/* link button — same width as frame, taller with product thumbnail */
+.award-btn{
+  display:flex;align-items:center;gap:11px;
+  width:100%;padding:9px 12px;
+  border:1px solid var(--line);border-top:none;
+  text-decoration:none;color:var(--text);
+  transition:background var(--t-fast) var(--ease),color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease);
+}
+.award-btn:hover{
+  background:var(--text);color:#fff;border-color:var(--text);
+}
+.award-btn__thumb{
+  width:46px;height:46px;flex-shrink:0;object-fit:cover;
+  border:1px solid var(--line);background:var(--surface);
+  transition:border-color var(--t-fast) var(--ease);
+}
+.award-btn:hover .award-btn__thumb{border-color:rgba(255,255,255,.25)}
+.award-btn__text{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.award-btn__title{font-size:13.5px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.award-btn__sub{font-size:11px;color:var(--muted);transition:color var(--t-fast) var(--ease)}
+.award-btn:hover .award-btn__sub{color:rgba(255,255,255,.6)}
+.award-btn__arrow{font-size:15px;line-height:1;flex-shrink:0;transition:transform var(--t-fast) var(--ease)}
+.award-btn:hover .award-btn__arrow{transform:translateX(3px)}

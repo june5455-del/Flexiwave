@@ -20,7 +20,7 @@ window.PROJECTS = [
   {
     id:"k6", title:"K6", subtitle:"Banknote Sorter",
     category:"Industrial Design", year:2019, group:"award", featured:true,
-    award:"Red Dot 2019", ar:"16 / 9", img:"assets/img/k6.jpg",
+    award:"Red Dot 2019", ar:"4 / 3", img:"assets/img/k6.jpg",
     client:"KISAN Electronics", role:"Lead Industrial Designer",
     scope:"Concept · Design · Structure · Mass production",
     tags:["Finance","Mass Production"],
@@ -42,7 +42,7 @@ window.PROJECTS = [
   {
     id:"rayface-200", title:"RAYFACE 200", subtitle:"Face 3D Scanner",
     category:"Industrial Design", year:2022, group:"award",
-    ar:"1 / 1", img:"assets/img/rayface-200.jpg",
+    ar:"3 / 4", img:"assets/img/rayface-200.jpg",
     client:"RAY", role:"Product Design",
     scope:"Concept · Design · Engineering review",
     tags:["Medical"],
@@ -62,7 +62,7 @@ window.PROJECTS = [
   {
     id:"k2", title:"K2", subtitle:"Banknote Sorter",
     category:"Industrial Design", year:2017, group:"award",
-    award:"Good Design Korea", ar:"1 / 1", img:"assets/img/k2.jpg",
+    award:"Good Design Korea", ar:"3 / 4", img:"assets/img/k2.jpg",
     client:"KISAN Electronics", role:"Industrial Design",
     scope:"Concept · Design · Mass production",
     tags:["Finance","Mass Production"],
@@ -72,7 +72,7 @@ window.PROJECTS = [
   {
     id:"rayface-100", title:"RAYFACE 100", subtitle:"3D Face Scanner",
     category:"Industrial Design", year:2019, group:"award",
-    award:"Good Design Korea", ar:"16 / 9", img:"assets/img/rayface-100.jpg",
+    award:"Good Design Korea", ar:"4 / 3", img:"assets/img/rayface-100.jpg",
     client:"RAY", role:"Product Design · CMF",
     scope:"Concept · Design · Mass production",
     tags:["Medical","Mass Production"],
@@ -82,7 +82,7 @@ window.PROJECTS = [
   {
     id:"viewi", title:"VIEW-i", subtitle:"2CH Dashboard Camera",
     category:"Industrial Design", year:2010, group:"award",
-    award:"IDEA 2010", ar:"16 / 9", img:"assets/img/viewi.jpg",
+    award:"IDEA 2010", ar:"4 / 3", img:"assets/img/viewi.jpg",
     client:"Consumer Electronics", role:"Product Design",
     scope:"Concept · Design · Mass production",
     tags:["Consumer"],
@@ -104,7 +104,7 @@ window.PROJECTS = [
   {
     id:"kds", title:"KDS · KDL Series", subtitle:"Retail Deposit Machine",
     category:"Industrial Design", year:2016, group:"product",
-    ar:"16 / 9", img:"assets/img/kds.jpg",
+    ar:"4 / 3", img:"assets/img/kds.jpg",
     client:"KISAN Electronics", role:"Industrial Design · Lineup",
     scope:"Concept · Design · Product family",
     tags:["Finance","Kiosk"],
@@ -134,7 +134,7 @@ window.PROJECTS = [
   {
     id:"rangehood", title:"Range Hood", subtitle:"Kitchen Ventilation",
     category:"Industrial Design", year:2013, group:"product",
-    ar:"16 / 9", img:"assets/img/rangehood.jpg",
+    ar:"4 / 3", img:"assets/img/rangehood.jpg",
     client:"POSCO The#", role:"Product Design",
     scope:"Concept · Design",
     tags:["Living"],
@@ -154,7 +154,7 @@ window.PROJECTS = [
   {
     id:"dualsonic-concept", title:"DUAL SONIC — Concept", subtitle:"HIFU Home-care Studies",
     category:"Industrial Design", year:2021, group:"product",
-    ar:"16 / 9", img:"assets/img/dualsonic-02.jpg",
+    ar:"3 / 4", img:"assets/img/dualsonic-02.jpg",
     client:"Consumer Beauty", role:"Concept · CMF Studies",
     scope:"Concept · Form studies",
     tags:["Consumer","Concept"],
@@ -166,7 +166,7 @@ window.PROJECTS = [
   {
     id:"ray-animation", title:"RAY · 3D Animation", subtitle:"Product Animation / Directing",
     category:"Video Directing", year:2021, group:"etc",
-    ar:"16 / 9", img:"assets/img/video-directing.jpg",
+    ar:"4 / 3", img:"assets/img/video-directing.jpg",
     client:"RAY", role:"Direction · 3D",
     scope:"Outsourcing direction · 3D animation",
     tags:["Video Directing"],
@@ -186,7 +186,7 @@ window.PROJECTS = [
   {
     id:"kisan-profile", title:"KISAN Company Profile", subtitle:"Editorial / Print",
     category:"Visual Design", year:2019, group:"etc",
-    ar:"16 / 9", img:"assets/img/kisan-profile.jpg",
+    ar:"4 / 3", img:"assets/img/kisan-profile.jpg",
     client:"KISAN Electronics", role:"Editorial · Print Managing",
     scope:"Layout · Visual · Print production",
     tags:["Visual Design"],

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlexiWave — Contact</title>
+<meta name="description" content="FlexiWave — get in touch with Yongmin Choi for product &amp; industrial design collaboration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;450;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav__inner container--wide">
+    <a class="nav__brand" href="index.html"><b>Flexi</b>Wave</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="index.html" class="nav__link">Main</a>
+      <a href="works.html" class="nav__link">Works</a>
+      <a href="awards.html" class="nav__link">Awards</a>
+      <a href="contact.html" class="nav__link is-active">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="contact container--wide">
+  <div class="contact__grid">
+
+    <!-- left: intro + info -->
+    <div>
+      <h1 class="contact__title">Let's work<br>together</h1>
+      <p class="contact__lead">For project collaboration, commissions, or any inquiry about product &amp; industrial design — feel free to reach out.</p>
+      <div class="contact__list">
+        <div class="contact__row">
+          <span class="contact__k">Location</span>
+          <span class="contact__v">Seoul, Korea</span>
+        </div>
+        <div class="contact__row">
+          <span class="contact__k">Instagram</span>
+          <a class="contact__v link" href="https://www.instagram.com/flexiwave_portfolio" target="_blank" rel="noopener">@flexiwave_portfolio</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- right: form (Web3Forms) -->
+    <div>
+      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <!-- Web3Forms: replace with your access key from https://web3forms.com -->
+        <input type="hidden" name="access_key" value="ebffe38d-b72e-42c2-b810-05ddfcec4b9c">
+        <input type="hidden" name="subject" value="FlexiWave — New contact inquiry">
+        <input type="hidden" name="from_name" value="FlexiWave Website">
+        <!-- honeypot (spam guard) -->
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form__fields">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn" id="submit-btn">Send message</button>
+          <p class="form__note">Replies usually within a few days.</p>
+        </div>
+
+        <div class="form__thanks">
+          <p>Thank you — your message has been sent.<br>I'll get back to you soon.</p>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span class="meta">FlexiWave</span>
+    <div class="footer__r">
+      <span class="meta meta--faint">© <span data-year></span></span>
+    </div>
+  </footer>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>

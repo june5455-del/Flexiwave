@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlexiWave Admin</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand"><b>Flexi</b>Wave <span>Admin</span></div>
+  <nav class="topbar__nav">
+    <a class="topbar__navlink is-active" href="index.html">Content</a>
+    <a class="topbar__navlink" href="analytics.html">Visitors</a>
+  </nav>
+  <div class="topbar__right">
+    <a class="topbar__back" href="../index.html" target="_blank">↗ View site</a>
+    <span class="topbar__user">admin@flexiwave.com</span>
+    <a class="topbar__logout" href="login.html">Sign out</a>
+  </div>
+</header>
+
+<div class="admin-layout">
+  <!-- sidebar: project list -->
+  <aside class="sidebar">
+    <div class="sidebar__tabs" id="tabs">
+      <button class="tab is-active" data-tab="main">Main</button>
+      <button class="tab" data-tab="works">Works</button>
+      <button class="tab" data-tab="awards">Awards</button>
+    </div>
+    <div class="sidebar__head">
+      <span class="sidebar__label" id="tab-hint">Featured order · drag to reorder</span>
+      <span class="sidebar__count" id="proj-count"></span>
+    </div>
+    <div class="works-filter" id="works-filter" style="display:none">
+      <button class="wf-chip is-active" data-group="all">All</button>
+      <button class="wf-chip" data-group="award">Award</button>
+      <button class="wf-chip" data-group="product">Product</button>
+      <button class="wf-chip" data-group="etc">ETC</button>
+    </div>
+    <div class="proj-list" id="proj-list"></div>
+  </aside>
+
+  <!-- main: edit panel -->
+  <main class="edit-panel" id="edit-panel">
+    <div class="edit-empty" id="edit-empty">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+      <p>Select a project to edit</p>
+    </div>
+    <form class="edit-form" id="edit-form" style="display:none" novalidate></form>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- load portfolio data -->
+<script src="../js/data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

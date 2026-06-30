@@ -3,7 +3,7 @@
 ## What this is
 최용민(Yongmin Choi) — 20년차 프리랜서 제품/산업 디자이너의 개인 포트폴리오 웹사이트.
 성격: 작업물 중심의 "디지털 아카이브". 화이트 배경·니어 블랙, 건축 스튜디오/Apple 수준의 절제.
-메뉴: **Main · Works · Awards** (Contact는 푸터).
+메뉴: **Main · Works · Awards · Contact** (Contact는 2026-06-30 상단 메뉴 우측 끝으로 이동, 푸터는 `FlexiWave` + ©만).
 
 ## ☁️ Workspace & continuity — 새 기기/세션 시작 시 먼저 읽기
 - **정식 작업공간 = 이 Git 저장소.** GitHub: https://github.com/june5455-del/Flexiwave (public).
@@ -12,6 +12,8 @@
 - **한 번에 한 기기만** 작업(Drive 충돌 방지). 태블릿은 claude.ai/code(웹) + 이 저장소.
 - ⚠️ Claude의 대화기록·자동 메모리는 저장소에 동기화되지 않음(`~/.claude`, 기기별·절대경로 기준). → **이 `CLAUDE.md` + `PROGRESS.md`가 연속성의 기준 문서.**
 - 📌 **작업 관례(사용자 요청): 당일 작업 종료 시 `CLAUDE.md`/`PROGRESS.md`를 최신화하고 commit + push** — 다른 PC가 그대로 이어가도록.
+- 📒 **세션 로그: 매 작업일 `logs/YYYY-MM-DD.md`를 추가**(한 일·환경 메모·다음 작업). 핵심은 `PROGRESS.md`에도 반영. Drive 동기화로 다른 PC의 Claude Code가 이어받음.
+- ▶️ **빠른 미리보기: `open.html` 더블클릭**(서버 불필요·상대경로). Node가 있는 PC는 `node server.cjs`(localhost:5510)도 가능.
 - deprecated(편집 금지): `…\Claude_Works_G_drive\new_project`(옛 목업·원본 덱 보관), `C:\Users\Admin\Documents\Claude_works\new_project`.
 
 ## ☁️ Infra
@@ -28,9 +30,11 @@
 - 백엔드 단계는 기존 영업 포털 관례(바닐라 + `_*.cjs` 관리 스크립트, custom-claim 관리자 인증) 미러링.
 
 ## Where things are (저장소 루트)
-- 사이트: `index.html`(Main) · `works.html` · `awards.html` · `css/` · `js/`(data·main·works·home) · `assets/img/`(24장)
+- 사이트: `index.html`(Main) · `works.html` · `awards.html` · `project.html`(상세) · `contact.html` · `css/` · `js/`(data·main·works·home·project·awards·contact) · `assets/img/`(24장)
+- **관리자(목업 CMS): `admin/`** — `login.html` · `index.html`(Content: 탭 Main/Works/Awards + 드래그 정렬 + 편집폼) · `analytics.html`(Visitors: 접속자 로그 목업) · `admin/css/` · `admin/js/`(admin·analytics). 진입 = 모든 페이지 우하단 톱니(`main.js`가 자동 주입) → `admin/login.html`.
+- Contact 폼 = **Web3Forms**(access key in `contact.html`, 서버리스). 실이메일 비노출, 폼으로만 수신.
 - 설정: `firebase.json` · `.firebaserc`(flexiwave-19b05) · `.gitignore`
-- 로컬 프리뷰: `node server.cjs` → http://localhost:5510
+- 로컬 프리뷰: `node server.cjs` → http://localhost:5510 (preview_start("flexiwave"))
 - 진행상황/다음 단계: **`PROGRESS.md`**
 - (원본 23장 덱은 저장소 미포함 — Drive `…/new_project/FlexiWave_Portfolio_2024/`에 보관)
 

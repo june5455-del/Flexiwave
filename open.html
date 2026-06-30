@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlexiWave — 열기</title>
+<style>
+  :root{ --ink:#16181c; --faint:#8b9099; --line:#e7e9ec; --bg:#fff; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; }
+  body{
+    font-family:'Inter','Pretendard',-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg); color:var(--ink);
+    display:flex; align-items:center; justify-content:center; min-height:100%;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{ width:min(560px,90vw); padding:48px 8px; }
+  .brand{ font-size:30px; letter-spacing:-.02em; margin-bottom:6px; }
+  .brand b{ font-weight:700; }
+  .sub{ color:var(--faint); font-size:13px; margin-bottom:36px; }
+  .grid{ display:flex; flex-direction:column; border-top:1px solid var(--line); }
+  a.row{
+    display:flex; align-items:baseline; gap:14px;
+    padding:20px 4px; border-bottom:1px solid var(--line);
+    text-decoration:none; color:var(--ink); transition:padding-left .18s ease;
+  }
+  a.row:hover{ padding-left:14px; }
+  .num{ font-size:12px; color:var(--faint); width:24px; }
+  .title{ font-size:18px; font-weight:500; }
+  .desc{ font-size:13px; color:var(--faint); margin-left:auto; }
+  .foot{ margin-top:32px; font-size:12px; color:var(--faint); line-height:1.7; }
+  .foot a{ color:var(--faint); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand"><b>Flexi</b>Wave</div>
+    <div class="sub">최용민 — Industrial &amp; Product Design · 로컬 미리보기</div>
+
+    <nav class="grid">
+      <a class="row" href="index.html">
+        <span class="num">01</span><span class="title">Main</span>
+        <span class="desc">대표작 6개 · 와이드 블록</span>
+      </a>
+      <a class="row" href="works.html">
+        <span class="num">02</span><span class="title">Works</span>
+        <span class="desc">전체 18개 · Masonry · 필터</span>
+      </a>
+      <a class="row" href="awards.html">
+        <span class="num">03</span><span class="title">Awards</span>
+        <span class="desc">수상작 6개</span>
+      </a>
+    </nav>
+
+    <div class="foot">
+      이 파일을 더블클릭하면 어느 PC에서도 사이트를 열 수 있습니다 (서버 불필요 · 상대경로).<br>
+      작업 연속성 메모: <a href="CLAUDE.md">CLAUDE.md</a> · <a href="PROGRESS.md">PROGRESS.md</a> · <a href="logs/">logs/</a>
+    </div>
+  </div>
+</body>
+</html>

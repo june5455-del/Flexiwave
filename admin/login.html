@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlexiWave Admin — Login</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-box">
+    <div class="login-brand"><b>Flexi</b>Wave <span>Admin</span></div>
+    <h1 class="login-title">Sign in</h1>
+    <p class="login-sub">Portfolio management</p>
+    <form class="login-fields" id="login-form" novalidate>
+      <div class="login-field">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="admin@flexiwave.com" autocomplete="username">
+      </div>
+      <div class="login-field">
+        <label for="pw">Password</label>
+        <input type="password" id="pw" placeholder="••••••••" autocomplete="current-password">
+      </div>
+    </form>
+    <button class="login-btn" id="login-btn">Sign in</button>
+    <p class="login-note">Demo — any credentials accepted</p>
+  </div>
+</div>
+<script>
+  document.getElementById('login-btn').addEventListener('click', function(){
+    const e = document.getElementById('email').value.trim();
+    const p = document.getElementById('pw').value;
+    if(!e || !p){ return; }
+    window.location.href = 'index.html';
+  });
+  document.getElementById('login-form').addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter') document.getElementById('login-btn').click();
+  });
+</script>
+</body>
+</html>

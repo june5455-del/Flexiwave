@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlexiWave Admin — Visitors</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__brand"><b>Flexi</b>Wave <span>Admin</span></div>
+  <nav class="topbar__nav">
+    <a class="topbar__navlink" href="index.html">Content</a>
+    <a class="topbar__navlink is-active" href="analytics.html">Visitors</a>
+  </nav>
+  <div class="topbar__right">
+    <a class="topbar__back" href="../index.html" target="_blank">↗ View site</a>
+    <span class="topbar__user">admin@flexiwave.com</span>
+    <a class="topbar__logout" href="login.html">Sign out</a>
+  </div>
+</header>
+
+<main class="analytics" style="padding-top:calc(var(--topbar) + 32px)">
+  <div class="an-head">
+    <h1 class="an-title">Visitors</h1>
+    <div class="an-range" id="range">
+      <button data-r="7">7 days</button>
+      <button class="is-active" data-r="30">30 days</button>
+      <button data-r="90">90 days</button>
+    </div>
+  </div>
+
+  <div class="an-banner">
+    <span>🔒</span>
+    <span><b>익명 집계</b> · 개인 식별·쿠키 없음. 실데이터는 공개 후 <b>Cloudflare Web Analytics</b> 연동 시 채워집니다. (현재 화면은 샘플)</span>
+  </div>
+
+  <div class="an-kpis" id="kpis"></div>
+
+  <div class="an-grid">
+    <div class="panel">
+      <div class="panel__title">Daily visitors</div>
+      <div class="chart-days" id="chart-days"></div>
+      <div class="chart-xaxis" id="chart-xaxis"></div>
+    </div>
+    <div class="panel">
+      <div class="panel__title">Devices</div>
+      <div class="donut-row">
+        <div class="donut" id="donut"></div>
+        <div class="donut-legend" id="donut-legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="an-grid">
+    <div class="panel">
+      <div class="panel__title">Top pages</div>
+      <div id="top-pages"></div>
+    </div>
+    <div class="panel">
+      <div class="panel__title">Referrers</div>
+      <div id="referrers"></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel__title">Recent visits</div>
+    <table class="an-table">
+      <thead>
+        <tr><th>Time</th><th>Page</th><th>Source</th><th>Device</th><th>Country</th></tr>
+      </thead>
+      <tbody id="recent"></tbody>
+    </table>
+  </div>
+</main>
+
+<script src="js/analytics.js"></script>
+</body>
+</html>
