@@ -26,7 +26,7 @@ _Updated: 2026-06-30_
 - **정식 작업공간을 Git 저장소로 이전.** 위치 `…\Claude_Works_G_drive\Flexiwave`(Drive 안) + GitHub `june5455-del/Flexiwave`(public·빈 상태). 사이트 파일을 **저장소 루트**로 옮김(`new_project/site/*` → 루트).
 - 추가: `firebase.json`(Hosting, public="."), `.firebaserc`(flexiwave-19b05), `.gitignore`, `README.md`.
 - 경로 주의: 사이트가 **루트로 이동** → 이후 경로는 `site/` 접두어 없이 루트 기준.
-- ⚠️ 미완(사용자 직접): ① GitHub 푸시 인증(gh 설치 + `gh auth login`) → 첫 push  ② Firebase 개인계정 로그인(현재 CLI=회사계정이라 flexiwave-19b05 권한 없음) + 서비스 활성화 + 웹 config 전달.
+- ⚠️ 미완(사용자 직접): ① ~~GitHub 푸시 인증~~ → **2026-06-30 첫 push 완료**(PAT classic·repo scope, 토큰 URL 방식. gh는 여전히 미설치)  ② Firebase 개인계정 로그인(현재 CLI=회사계정이라 flexiwave-19b05 권한 없음) + 서비스 활성화 + 웹 config 전달.
 
 ### Done (cont. 4) — 프리뷰/연속성 (2026-06-26)
 - **런처 `open.html` 추가**: Main/Works/Awards 상대경로 링크. 어느 PC에서나 더블클릭으로 열림(서버 불필요).

@@ -17,7 +17,9 @@
 - deprecated(편집 금지): `…\Claude_Works_G_drive\new_project`(옛 목업·원본 덱 보관), `C:\Users\Admin\Documents\Claude_works\new_project`.
 
 ## ☁️ Infra
-- **GitHub:** june5455-del/Flexiwave (public). 푸시 인증 = gh CLI(`gh auth login`).
+- **GitHub:** june5455-del/Flexiwave (public). **2026-06-30 첫 push 완료**(커밋 `668904a`까지 origin/main 반영) — 이제 다른 PC는 `git clone`/`git pull`로 최신을 그대로 이어받음.
+  - ⚠️ **푸시 인증 주의**: 이 PC(및 회사 환경)는 git credential manager에 **회사 계정(ATEC-marketing)** 이 저장돼 있어, 개인 저장소(june5455-del) push 시 403. → 개인 계정 **PAT(classic, `repo` scope)** 토큰을 URL에 넣어 push하거나(`git push https://june5455-del:<TOKEN>@github.com/june5455-del/Flexiwave.git main`), **`gh` CLI 설치 후 `gh auth login`**(권장·CLAUDE 관례). `gh` 미설치 상태. 자격증명은 회사계정 덮어쓰기 우려로 영구 저장 안 함.
+  - 새 PC에서 처음 받기: `git clone https://github.com/june5455-del/Flexiwave.git`. read(clone/pull)는 public이라 인증 불필요, write(push)만 위 인증 필요.
 - **Firebase:** 프로젝트 `flexiwave-19b05` (개인 계정 소유). Hosting + 이후 Firestore/Storage/Auth/Functions.
   ⚠️ 이 PC의 firebase CLI는 **회사 계정(atecmarketing11)** 으로 로그인됨 → 배포 전 개인 계정으로 `firebase login:add` / `firebase use --add` 필요.
 
