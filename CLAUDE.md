@@ -46,5 +46,14 @@
 - 진행상황/다음 단계: **`PROGRESS.md`**
 - (원본 23장 덱은 저장소 미포함 — Drive `…/new_project/FlexiWave_Portfolio_2024/`에 보관)
 
+## ✍️ 콘텐츠 편집 워크플로우 (A안 — 백엔드 없이, 2026-06-30)
+관리자(`admin/`)에서 순서·내용·모델명을 편집하고 사이트에 반영하는 방법. **실제 업로드/수정 작업은 주로 다른(집) PC에서 수행.**
+- **편집 지속**: admin에서 편집하면 그 브라우저 **localStorage**에 자동 저장(사이드바 하단 "Saved locally" 표시). 새로고침·재방문해도 유지.
+- **순서**: 탭(Main/Works/Awards)별 드래그로 정렬 → 각각 `MAIN_FEATURED`/`PROJECTS 배열 순서`/`AWARD_ORDER`에 대응. 프론트(`home.js`/`works.js`/`awards.js`)가 이 순서를 그대로 표시.
+- **반영(배포용)**: admin 사이드바 하단 **`Export data.js`** → 다운로드된 `data.js`로 저장소 **`js/data.js`를 교체** → `git commit`+`push` → `firebase deploy`.
+- **다른 PC 이어받기**: `git pull`로 최신 `js/data.js` 받으면 admin이 그걸 기준으로 시작. (그 PC에 옛 localStorage가 남아 새 data.js가 안 보이면 admin **`Reset`** 클릭.) 미완성 편집을 파일로 옮기려면 **`Import`**(이전 Export한 data.js 불러오기).
+- **이미지**: 정적 사이트라 admin에서 실제 업로드 불가. 이미지 파일을 **`assets/img/`에 직접 넣고**(git으로 공유) admin에서 파일 선택 시 경로(`assets/img/파일명`)가 지정됨. 미리보기는 임시.
+- ⚠️ 편집을 마칠 때마다 **Export→data.js 교체→push**로 매듭짓기(진행 중 localStorage는 기기별이라 자동 동기화 안 됨).
+
 ## How to continue
 `PROGRESS.md`를 읽고 최신 상태·다음 작업을 이어갈 것.

@@ -40,6 +40,15 @@
       <button class="wf-chip" data-group="etc">ETC</button>
     </div>
     <div class="proj-list" id="proj-list"></div>
+    <div class="sidebar__tools">
+      <div class="tools-row">
+        <button class="tool-btn tool-btn--primary" id="btn-export" title="편집을 data.js 파일로 내보내기">↓ Export data.js</button>
+        <button class="tool-btn" id="btn-import" title="이전에 내보낸 data.js 불러오기">Import</button>
+        <button class="tool-btn" id="btn-reset" title="data.js 기준으로 초기화">Reset</button>
+        <input type="file" id="import-file" accept=".js,.json,.txt">
+      </div>
+      <div class="save-hint" id="save-hint">Not saved yet</div>
+    </div>
   </aside>
 
   <!-- main: edit panel -->

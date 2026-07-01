@@ -45,6 +45,13 @@ _Updated: 2026-06-30_
 - **Contact 페이지 신설(`contact.html` + `js/contact.js`)** — 좌(소개+정보) / 우(폼) 2열. **Web3Forms** 서버리스 폼(Name/Email/Message), access key 반영·**실발송 테스트 성공**(200). 정보 = Location(Seoul, Korea) + Instagram(@flexiwave_portfolio). honeypot 스팸가드. 미설정 시 가드.
 - **메뉴/푸터 개편(전 페이지)** — **Contact를 상단 메뉴 우측 끝**으로(메뉴=Main·Works·Awards·Contact). **푸터에서 이름·이메일 삭제** → 좌 `FlexiWave` + 우 `©`만. **실이메일(ld_lab@naver.com) 사이트 전체 비노출** → 폼으로만 수신(스팸봇 회피).
 
+### Done (cont. 7) — A안 콘텐츠 편집(admin 실작동화) + 배포 준비 (2026-06-30)
+- **순서 편집이 프론트에 실제 반영**: `data.js`에 `AWARD_ORDER` 추가. `works.js` featured 강제정렬 제거(=PROJECTS 배열 순서 표시), `awards.js`가 `AWARD_ORDER` 순서 사용, `home.js`는 `MAIN_FEATURED`. → admin 탭별 드래그 순서가 그대로 사이트에 반영.
+- **admin A안 완성**(백엔드 없이): ① **localStorage 자동저장**(편집 지속·"Saved locally") ② **Export data.js**(편집→배포용 파일 다운로드) ③ **Import**(이전 export 파일로 이어받기) ④ **Reset**(data.js 기준 초기화). 사이드바 하단 툴바.
+- **이미지**: 실업로드 없음(정적) → admin에서 파일 선택 시 경로 `assets/img/파일명` 지정, 실제 파일은 저장소에 직접 추가(안내 문구 표시).
+- **배포 준비**: `firebase.json` ignore에 `admin/**`·`logs/**`·`open.html`·`**/*.md` 추가(공개서 관리자·내부로그 노출 차단). 톱니(admin 진입)는 `main.js`에서 **localhost/file에서만 표시**(공개 배포엔 admin 진입점 없음). firebase CLI는 회사계정 로그인 상태 → 배포 시 `--account june5455@gmail.com` 명시 필요.
+- **워크플로우 문서화**: `CLAUDE.md`에 "콘텐츠 편집 워크플로우(A안)" 섹션 — 실제 편집은 주로 다른(집) PC에서 수행(회사 PC는 제약). 편집→Export→data.js 교체→push→deploy, 다른 PC는 pull로 이어받기.
+
 ### 공개 배포 결정 (체크리스트로 한 번에 작업 예정 — 지금 구현 X)
 - **방문자 분석 = 쿠키리스 확정**(사용자: 쿠키 동의 배너 없는 쪽). → **Cloudflare Web Analytics** 1순위(무료·코드 한 줄). GA4(쿠키+동의배너) 대신. 푸터에 개인정보 처리방침 링크 1개 + "익명 통계 수집" 한 줄이면 충분(클릭 동의 배너 면제).
 - **커스텀 이메일** — 완전 무료 불가, **도메인 비용(연 ~1.5만원, .com)만** 내면 메일 0원. **받기 우선**: 도메인 구입 → **Cloudflare Email Routing(무료 포워딩)** → 네이버 수신. 보내기(브랜드 주소)는 추후(Zoho 무료 등). web.app 서브도메인은 메일 불가. Web3Forms는 표시용 위장 이메일 미제공.

@@ -197,3 +197,6 @@ window.PROJECTS = [
 
 /* 6 대표작 — Main(랜딩) 와이드 블록 순서. (later: a `featured` flag in the CMS) */
 window.MAIN_FEATURED = ["rayface","k6","dualsonic","r2studioq","viewi","k5"];
+
+/* Awards 페이지 진열 순서 (id). 관리자에서 편집·저장. 없으면 award 보유 항목의 PROJECTS 순서 사용. */
+window.AWARD_ORDER = ["k6","dualsonic","k5","k2","rayface-100","viewi"];

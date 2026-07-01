@@ -4,10 +4,18 @@
 (function(){
   if(!window.PROJECTS){ console.error('data.js not loaded'); return; }
 
-  /* ── state ─────────────────────────────────────────────────────────── */
-  let projects   = window.PROJECTS.slice();                 // master list (Works order)
-  let mainOrder  = (window.MAIN_FEATURED || []).slice();    // ids, Main order
-  let awardOrder = projects.filter(p => p.award).map(p => p.id); // ids, Awards order
+  /* ── state (localStorage에 편집 지속 저장) ───────────────────────────── */
+  const STORE = 'flexiwave_admin_v1';
+  function loadSaved(){ try{ const s = localStorage.getItem(STORE); return s ? JSON.parse(s) : null; }catch(_){ return null; } }
+  const saved = loadSaved();
+
+  const defAward = (window.AWARD_ORDER && window.AWARD_ORDER.length)
+    ? window.AWARD_ORDER.slice()
+    : window.PROJECTS.filter(p => p.award).map(p => p.id);
+
+  let projects   = (saved && saved.projects)   ? saved.projects.slice()   : window.PROJECTS.slice();
+  let mainOrder  = (saved && saved.mainOrder)  ? saved.mainOrder.slice()  : (window.MAIN_FEATURED || []).slice();
+  let awardOrder = (saved && saved.awardOrder) ? saved.awardOrder.slice() : defAward;
   let tab        = 'main';
   let group      = 'all';
   let activeId   = null;
@@ -37,6 +45,55 @@
     toastEl.classList.add('show');
     clearTimeout(toastEl._t);
     toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  /* ── persistence / export / import ──────────────────────────────────── */
+  function saveState(){
+    try{ localStorage.setItem(STORE, JSON.stringify({projects, mainOrder, awardOrder, ts:Date.now()})); markSaved(); }catch(_){}
+  }
+  function markSaved(){
+    const el = document.getElementById('save-hint');
+    if(el) el.textContent = 'Saved locally · ' + new Date().toLocaleTimeString();
+  }
+  function download(name, text){
+    const b = new Blob([text], {type:'text/plain'});
+    const u = URL.createObjectURL(b);
+    const a = document.createElement('a');
+    a.href = u; a.download = name; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 600);
+  }
+  function exportDataJs(){
+    const clean = projects.map(p => {
+      const o = {};
+      Object.keys(p).forEach(k => { if(p[k] !== undefined && p[k] !== '') o[k] = p[k]; });
+      return o;
+    });
+    const text =
+      '/* FlexiWave portfolio data — exported from admin ' + new Date().toISOString().slice(0,10) + ' */\n' +
+      'window.PROJECTS = ' + JSON.stringify(clean, null, 2) + ';\n\n' +
+      'window.MAIN_FEATURED = ' + JSON.stringify(mainOrder) + ';\n\n' +
+      'window.AWARD_ORDER = ' + JSON.stringify(awardOrder) + ';\n';
+    download('data.js', text);
+    toast('Exported data.js — 저장소 js/data.js 를 이 파일로 교체');
+  }
+  function importData(text){
+    try{
+      const sb = {};
+      new Function('window', text)(sb);         // 본인이 export한 data.js 파일 실행
+      if(!Array.isArray(sb.PROJECTS) || !sb.PROJECTS.length) throw new Error('PROJECTS를 찾을 수 없습니다');
+      projects   = sb.PROJECTS;
+      mainOrder  = Array.isArray(sb.MAIN_FEATURED) ? sb.MAIN_FEATURED : [];
+      awardOrder = Array.isArray(sb.AWARD_ORDER)  ? sb.AWARD_ORDER  : projects.filter(p=>p.award).map(p=>p.id);
+      activeId = null; saveState();
+      formEl.style.display = 'none'; emptyEl.style.display = '';
+      renderList();
+      toast('Imported · ' + projects.length + ' items');
+    }catch(e){ alert('불러오기 실패: ' + e.message); }
+  }
+  function resetToData(){
+    if(!confirm('편집 내용을 모두 버리고 사이트의 data.js 기준으로 초기화할까요?')) return;
+    localStorage.removeItem(STORE);
+    location.reload();
   }
 
   /* ── current collection (returns array of projects in display order) ─── */
@@ -108,6 +165,7 @@
     const from = parseInt(dragSrc.dataset.idx);
     const to   = parseInt(this.dataset.idx);
     move(from, to);
+    saveState();
     renderList();
     toast('Order updated · ' + capitalize(tab));
   }
@@ -210,6 +268,7 @@
             <button class="btn-ghost btn-sm" id="btn-img">Change image</button>
             <input type="file" id="img-input" accept="image/*">
             <span class="img-path" id="img-path">${p.img}</span>
+            <span class="img-note">※ 실제 이미지 파일을 저장소 <b>assets/img/</b> 에 같은 이름으로 넣어야 사이트에 표시됩니다. (미리보기는 임시)</span>
             <div class="field" style="margin-top:6px">
               <label>Aspect ratio</label>
               <select id="f-ar">
@@ -330,10 +389,10 @@
       tags:     val('f-tags').split(',').map(t=>t.trim()).filter(Boolean),
       ar:       val('f-ar'),
     });
-    /* apply staged image uploads (mock — objectURL preview) */
-    if(pending.img)        next.img        = pending.img.url;
-    if(pending.awardImg)   next.awardImg   = pending.awardImg.url;
-    if(pending.awardThumb) next.awardThumb = pending.awardThumb.url;
+    /* 이미지: 실제 업로드가 아니라 경로만 저장(정적 사이트). 파일은 assets/img/에 직접 넣어야 함. */
+    if(pending.img)        next.img        = 'assets/img/' + pending.img.name;
+    if(pending.awardImg)   next.awardImg   = 'assets/img/' + pending.awardImg.name;
+    if(pending.awardThumb) next.awardThumb = 'assets/img/' + pending.awardThumb.name;
 
     projects[idx] = next;
 
@@ -349,6 +408,7 @@
     if(isAward && aPos < 0) awardOrder.push(p.id);
     if(!isAward && aPos >= 0) awardOrder.splice(aPos,1);
 
+    saveState();
     renderList();
     openProject(p.id);
     toast('Saved · ' + next.title);
@@ -360,5 +420,22 @@
   function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
 
   /* ── init ────────────────────────────────────────────────────────────── */
+  const btnEx  = document.getElementById('btn-export');
+  const btnRe  = document.getElementById('btn-reset');
+  const btnIm  = document.getElementById('btn-import');
+  const fileIm = document.getElementById('import-file');
+  if(btnEx) btnEx.addEventListener('click', exportDataJs);
+  if(btnRe) btnRe.addEventListener('click', resetToData);
+  if(btnIm && fileIm){
+    btnIm.addEventListener('click', () => fileIm.click());
+    fileIm.addEventListener('change', function(){
+      const f = this.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = () => importData(r.result);
+      r.readAsText(f);
+      this.value = '';
+    });
+  }
+  if(saved) markSaved();
   renderList();
 })();

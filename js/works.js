@@ -8,8 +8,8 @@
   const ROWGAP = 38;          // vertical gutter, expressed in 1px auto-rows
   let io;
 
-  const ordered = (list) =>
-    list.slice().sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+  /* Works 표시 순서 = PROJECTS 배열 순서(관리자가 정한 순서 그대로). */
+  const ordered = (list) => list.slice();
 
   function cardHTML(p){
     const badge = p.award ? `<span class="card__badge">${p.award}</span>` : '';

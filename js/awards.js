@@ -5,7 +5,10 @@
   const gallery = document.getElementById('shelf-gallery');
   if(!gallery || !window.PROJECTS) return;
 
-  const awards = window.PROJECTS.filter(p => p.award);
+  const byId = id => window.PROJECTS.find(p => p.id === id);
+  const awards = (window.AWARD_ORDER && window.AWARD_ORDER.length)
+    ? window.AWARD_ORDER.map(byId).filter(p => p && p.award)   // 관리자가 정한 순서
+    : window.PROJECTS.filter(p => p.award);                     // fallback
 
   gallery.innerHTML = awards.map(p => {
     const frameSrc = p.awardImg   || p.img;   // 수상 내역(증서) 이미지
