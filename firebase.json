@@ -10,6 +10,10 @@
       "CLAUDE.md",
       "PROGRESS.md",
       "README.md",
+      "admin/**",
+      "logs/**",
+      "open.html",
+      "**/*.md",
       "*.bak",
       "*.tmp"
     ],
